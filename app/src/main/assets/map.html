@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; }
+        #map { height: 100vh; width: 100vw; }
+        .user-dot {
+            background-color: #007AFF;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 4px rgba(0,0,0,0.4);
+        }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initial center on Perlis
+    var map = L.map('map').setView([6.4449, 100.2048], 11);
+    var userMarker;
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Function for Tourist Hotspots
+    function addMarker(lat, lon, name) {
+        L.marker([lat, lon]).addTo(map)
+            .bindPopup("<b>" + name + "</b><br>Tourist Destination");
+    }
+
+    // Function for Live User Location
+    function updateUserLocation(lat, lon) {
+        if (userMarker) {
+            userMarker.setLatLng([lat, lon]);
+        } else {
+            var userIcon = L.divIcon({ className: 'user-dot' });
+            userMarker = L.marker([lat, lon], {icon: userIcon}).addTo(map)
+                .bindPopup("You are here").openPopup();
+            map.setView([lat, lon], 14); // Center map on user first time
+        }
+    }
+</script>
+</body>
+</html>
